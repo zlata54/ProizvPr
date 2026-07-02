@@ -1,0 +1,430 @@
+﻿<Window x:Class="ProizvPr.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система учета платежей за ЖКУ" Height="750" Width="1050"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <!-- ЗЕЛЁНАЯ ТЕМА -->
+        <SolidColorBrush x:Key="PrimaryColor" Color="#1B5E20"/>
+        <SolidColorBrush x:Key="SecondaryColor" Color="#2E7D32"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#43A047"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#27AE60"/>
+        <SolidColorBrush x:Key="WarningColor" Color="#E74C3C"/>
+        <SolidColorBrush x:Key="BackgroundColor" Color="#E8F5E9"/>
+
+        <Style TargetType="TabItem">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="25,12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border Name="Border" Background="{TemplateBinding Background}"
+                                CornerRadius="8,8,0,0" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="{StaticResource SecondaryColor}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="{StaticResource AccentColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button" x:Key="PrimaryButton">
+            <Setter Property="Background" Value="{StaticResource SecondaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button" x:Key="DangerButton">
+            <Setter Property="Background" Value="{StaticResource WarningColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#C0392B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button" x:Key="SuccessButton">
+            <Setter Property="Background" Value="{StaticResource SuccessColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#2ECC71"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="AlternatingRowBackground" Value="#F1F8E9"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#A5D6A7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="RowHeight" Value="38"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E0E0E0"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#E0E0E0"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="ColumnWidth" Value="*"/>
+            <Setter Property="MinColumnWidth" Value="100"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="#1B5E20"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+        </Style>
+
+        <Style TargetType="Border" x:Key="StatCard">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="8" Opacity="0.15" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="HeaderStyle">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="FieldLabel">
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Margin" Value="0,8,0,2"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="TextBox" x:Key="ReadOnlyTextBox">
+            <Setter Property="Background" Value="#E8E8E8"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="0,2,0,8"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="TextBox" x:Key="EditableTextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="0,2,0,8"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#A5D6A7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="ComboBox" x:Key="EditableComboBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Margin" Value="0,2,0,8"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#A5D6A7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="DatePicker" x:Key="EditableDatePicker">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Margin" Value="0,2,0,8"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#A5D6A7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource BackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryColor}" Padding="15,12">
+            <Grid>
+                <TextBlock Text="Квиток" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="UserFullName" Text="👤 Иванов Иван Иванович" FontSize="14" Foreground="#A5D6A7" HorizontalAlignment="Right"/>
+            </Grid>
+        </Border>
+
+        <!-- Статистическая панель -->
+        <Border Grid.Row="1" Background="White" Padding="15,12" BorderBrush="#A5D6A7" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource StatCard}" Margin="5,0,10,0" Padding="10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="⚠️ Неоплаченных задолженностей: " FontSize="14" Foreground="#333"/>
+                        <TextBlock x:Name="UnpaidCount" Text="0" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WarningColor}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource StatCard}" Margin="5,0" Padding="10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="💰 Общая сумма долга: " FontSize="14" Foreground="#333"/>
+                        <TextBlock x:Name="TotalDebt" Text="0,00 ₽" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WarningColor}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource StatCard}" Margin="10,0,5,0" Padding="10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="📋 Всего лицевых счетов: " FontSize="14" Foreground="#333"/>
+                        <TextBlock x:Name="AccountsCount" Text="0" FontSize="14" FontWeight="Bold" Foreground="{StaticResource SecondaryColor}"/>
+                    </StackPanel>
+                </Border>
+
+                <Button Grid.Column="3" Content="Выйти" Style="{StaticResource DangerButton}" HorizontalAlignment="Right" Width="80" Margin="15,0,0,0" Click="LogoutButton_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Вкладки -->
+        <TabControl Grid.Row="2" Margin="15,10,15,15" Background="Transparent" BorderThickness="0">
+
+            <!-- ВКЛАДКА 1: МОИ СЧЕТА -->
+            <TabItem Header="📂 Мои счета">
+                <Border Background="White" CornerRadius="0,10,10,10" Padding="15" Margin="0,-1,0,0">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Margin="0,0,0,15" Padding="0,0,0,10" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource PrimaryButton}" Content="Обновить" Click="Refresh_Click"/>
+                                <Button x:Name="DeleteAccountButton" Style="{StaticResource DangerButton}" 
+                                        Content="Удалить ЛС из профиля" Margin="10,0,0,0" 
+                                        Click="DeleteAccountButton_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel>
+                            <TextBlock Text="Лицевые счета" Style="{StaticResource HeaderStyle}" Margin="0,0,0,10"/>
+                            <DataGrid x:Name="AccountsGrid" Height="250" Margin="0,0,0,15" 
+                                      HorizontalAlignment="Stretch" 
+                                      SelectionChanged="AccountsGrid_SelectionChanged"/>
+
+                            <TextBlock Text="Задолженности по выбранному ЛС" Style="{StaticResource HeaderStyle}" Margin="0,0,0,10"/>
+                            <DataGrid x:Name="DebtsGrid" Height="200" HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- ВКЛАДКА 2: ПЕРЕДАЧА ПОКАЗАНИЙ -->
+            <TabItem x:Name="ReadingTabItem" Header="📊 Передача показаний">
+                <Border Background="White" CornerRadius="0,10,10,10" Padding="15" Margin="0,-1,0,0">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Margin="0,0,0,15" Padding="0,0,0,10" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                            <Button Style="{StaticResource PrimaryButton}" Content="Обновить" Click="Refresh_Click" HorizontalAlignment="Left" Width="120"/>
+                        </Border>
+
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Внесите показания счетчиков" Style="{StaticResource HeaderStyle}"/>
+
+                                <Border Style="{StaticResource StatCard}" Padding="20" Margin="0,0,0,20">
+                                    <StackPanel>
+                                        <TextBlock Text="Лицевой счет" Style="{StaticResource FieldLabel}"/>
+                                        <ComboBox x:Name="ReadingAccountCombo" Style="{StaticResource EditableComboBox}"
+                                                  DisplayMemberPath="DisplayName" SelectedValuePath="Id"
+                                                  SelectionChanged="ReadingAccountCombo_SelectionChanged"/>
+
+                                        <TextBlock Text="Услуга" Style="{StaticResource FieldLabel}"/>
+                                        <ComboBox x:Name="ReadingServiceCombo" Style="{StaticResource EditableComboBox}"
+                                                  DisplayMemberPath="ServiceName" SelectedValuePath="Id"
+                                                  SelectionChanged="ReadingServiceCombo_SelectionChanged"/>
+
+                                        <TextBlock Text="Заводской номер" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="MeterNumberBox" Style="{StaticResource ReadOnlyTextBox}"/>
+
+                                        <TextBlock Text="Предыдущие показания" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="PreviousValueBox" Style="{StaticResource ReadOnlyTextBox}"/>
+
+                                        <TextBlock Text="Текущие показания" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="CurrentValueBox" Style="{StaticResource EditableTextBox}" Text="0.000"/>
+
+                                        <Button x:Name="SaveReadingButton" 
+                                                Content="Сохранить показания" Style="{StaticResource PrimaryButton}" 
+                                                HorizontalAlignment="Left" Width="180" Click="SaveReading_Click" Margin="0,15,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- ВКЛАДКА 3: ОПЛАТА -->
+            <TabItem Header="💳 Оплата">
+                <Border Background="White" CornerRadius="0,10,10,10" Padding="15" Margin="0,-1,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Оплата задолженности" Style="{StaticResource HeaderStyle}"/>
+
+                            <Border Style="{StaticResource StatCard}" Padding="20" Margin="0,0,0,20">
+                                <StackPanel>
+                                    <TextBlock Text="Лицевой счет" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="PayAccountCombo" Style="{StaticResource EditableComboBox}"
+                                              DisplayMemberPath="DisplayName" SelectedValuePath="Id"
+                                              SelectionChanged="PayAccountCombo_SelectionChanged"/>
+
+                                    <TextBlock Text="Услуга" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="PayServiceCombo" Style="{StaticResource EditableComboBox}"
+                                              DisplayMemberPath="ServiceName" SelectedValuePath="Id"
+                                              SelectionChanged="PayServiceCombo_SelectionChanged"/>
+
+                                    <TextBlock Text="Период оплаты" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="PayPeriodCombo" Style="{StaticResource EditableComboBox}"
+                                              DisplayMemberPath="DisplayName" SelectedValuePath="PeriodStart"
+                                              SelectionChanged="PayPeriodCombo_SelectionChanged"/>
+
+                                    <TextBlock Text="Остаток задолженности" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="PayRemainingDebt" Style="{StaticResource ReadOnlyTextBox}" Text="0,00 ₽"/>
+
+                                    <TextBlock Text="Сумма оплаты" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="PayAmountBox" Style="{StaticResource EditableTextBox}" TextChanged="PayAmountBox_TextChanged"/>
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,20">
+                                <TextBlock Text="Итого к оплате: " FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Foreground="#333"/>
+                                <TextBlock x:Name="PayTotalText" Text="0,00 ₽" FontSize="18" FontWeight="Bold" Foreground="{StaticResource WarningColor}" VerticalAlignment="Center" Margin="10,0,15,0"/>
+                                <Button Content="Оплатить" Style="{StaticResource SuccessButton}" Width="150" Height="40" FontSize="14" Click="PayButton_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+
+            <!-- ВКЛАДКА 4: ИСТОРИЯ ПЛАТЕЖЕЙ -->
+            <TabItem Header="📜 История платежей">
+                <Border Background="White" CornerRadius="0,10,10,10" Padding="15" Margin="0,-1,0,0">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Margin="0,0,0,15" Padding="0,0,0,10" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource PrimaryButton}" Content="Обновить" Click="Refresh_Click"/>
+                                <Button x:Name="FilterAllButton" Style="{StaticResource PrimaryButton}" Content="Все ЛС" Margin="10,0,0,0" Click="FilterAll_Click"/>
+                                <Button x:Name="FilterCurrentButton" Style="{StaticResource PrimaryButton}" Content="Текущий ЛС" Margin="5,0,0,0" Click="FilterCurrent_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel>
+                            <TextBlock Text="История оплаченных задолженностей" Style="{StaticResource HeaderStyle}" Margin="0,0,0,10"/>
+                            <DataGrid x:Name="PaymentsGrid" Height="500" HorizontalAlignment="Stretch" 
+                                      AutoGenerateColumns="False" SelectionUnit="FullRow">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Номер Л/С" Binding="{Binding account_number}" Width="Auto"/>
+                                    <DataGridTextColumn Header="Адрес" Binding="{Binding address}" Width="Auto"/>
+                                    <DataGridTextColumn Header="Услуга" Binding="{Binding service_name}" Width="Auto"/>
+                                    <DataGridTextColumn Header="Период" Binding="{Binding Period}" Width="Auto"/>
+                                    <DataGridTextColumn Header="Дата платежа" Binding="{Binding payment_date}" Width="Auto"/>
+                                    <DataGridTextColumn Header="Сумма" Binding="{Binding Amount}" Width="Auto"/>
+                                    <DataGridTextColumn Header="Статус" Binding="{Binding status}" Width="Auto"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- ВКЛАДКА 5: ПРОФИЛЬ -->
+            <TabItem Header="👤 Профиль">
+                <Border Background="White" CornerRadius="0,10,10,10" Padding="15" Margin="0,-1,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="400">
+                            <TextBlock Text="Личные данные" Style="{StaticResource HeaderStyle}"/>
+
+                            <TextBlock Text="Телефон (логин)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="ProfilePhone" Text="" Style="{StaticResource ReadOnlyTextBox}"/>
+
+                            <TextBlock Text="ФИО" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="ProfileFullName" Text="" Style="{StaticResource EditableTextBox}"/>
+
+                            <TextBlock Text="Email" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="ProfileEmail" Text="" Style="{StaticResource EditableTextBox}" TextChanged="ProfileEmail_TextChanged"/>
+
+                            <TextBlock Text="Дата рождения" Style="{StaticResource FieldLabel}"/>
+                            <DatePicker x:Name="ProfileDateOfBirth" Style="{StaticResource EditableDatePicker}" HorizontalAlignment="Left" Width="200"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+                                <Button Content="Сохранить изменения" Style="{StaticResource PrimaryButton}" Click="SaveProfile_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
